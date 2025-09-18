@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Employee Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-login-body">
+
+    <main class="admin-login-container">
+        <div class="admin-login-card">
+            <div class="admin-login-header">
+                <i class="fas fa-user-shield admin-logo"></i>
+                <h1>Admin Access</h1>
+                <p>Enter your credentials to manage the portal.</p>
+            </div>
+            <form id="admin-login-form" class="admin-login-form">
+                <div class="input-group">
+                    <input type="password" id="admin-password" required>
+                    <label for="admin-password">Admin Password</label>
+                </div>
+                <button type="submit" class="btn btn-primary admin-login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button type="button" class="btn btn-secondary back-to-home-btn" onclick="window.location.href='index.html'">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <div id="modal-container">
+        <div class="modal" id="message-modal">
+            <div id="message-icon"></div>
+            <h2 id="message-title"></h2>
+            <p id="message-text"></p>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="close-message-modal">OK</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

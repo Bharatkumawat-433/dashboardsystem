@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Employee Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-users-cog sidebar-logo"></i>
+                <h2>Admin Panel</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" id="nav-dashboard" class="active"><i class="fas fa-th-large"></i> Dashboard Overview</a></li>
+                    <li><a href="#" id="nav-employees"><i class="fas fa-users"></i> Manage Employees</a></li>
+                    <li><a href="#" id="nav-attendance"><i class="fas fa-calendar-check"></i> Daily Attendance System</a></li>
+                    <li><a href="#" id="nav-history"><i class="fas fa-history"></i> Attendance History</a></li>
+                    <li><a href="#" id="nav-payroll"><i class="fas fa-file-invoice-dollar"></i> Payroll Summary</a></li>
+                    <li><a href="#" id="nav-advances"><i class="fas fa-hand-holding-usd"></i> Salary Advances</a></li>
+                    <li><a href="#" id="nav-reports"><i class="fas fa-chart-line"></i> Reports & Analytics</a></li>
+                    <li><a href="#" id="nav-settings"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <div class="main-content">
+            <header class="dashboard-header">
+                <button class="menu-toggle-btn" id="menu-toggle-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="page-title">Dashboard Overview</h1>
+                <div class="user-profile">
+                    <button class="btn btn-outline" id="adminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </header>
+            
+            <section id="dashboard-overview-content" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Employees</h3>
+                            <p id="total-employees-stat">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="stat-info">
+                            <h3>Today Present</h3>
+                            <p id="today-present-stat">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-calendar-times"></i></div>
+                        <div class="stat-info">
+                            <h3>Today Absent</h3>
+                            <p id="today-absent-stat">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-money-bill-wave"></i></div>
+                        <div class="stat-info">
+                            <h3>Avg. Monthly Salary</h3>
+                            <p id="avg-salary-stat">₹0.00</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="manage-employees-content" class="content-section">
+                <button class="btn btn-primary" id="enrollBtn"><i class="fas fa-user-plus"></i> Enroll New Employee</button>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Aadhar</th>
+                                <th>Base Salary</th>
+                                <th>Present Days</th>
+                                <th>Absent Days</th>
+                                <th>Calculated Salary</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <section id="attendance-system-content" class="content-section">
+                <div class="attendance-date-selection">
+                    <label for="attendance-date-picker">Select Date:</label>
+                    <input type="date" id="attendance-date-picker" class="form-control" value="">
+                    <button class="btn btn-primary" id="setAttendanceDateBtn">Set Date</button>
+                    <div class="mark-all-controls">
+                        <span>Current Date: <strong id="current-attendance-date-display"></strong></span>
+                        <button class="btn btn-secondary" id="markAllPresentBtn">Mark All Present</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table attendance-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <section id="attendance-history-content" class="content-section">
+                <div id="history-controls" class="attendance-date-selection">
+                    <label for="history-date-filter">Filter by Date:</label>
+                    <input type="date" id="history-date-filter" class="form-control" value="">
+                    <button class="btn btn-primary" id="filterAttendanceBtn">Filter History</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-history-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <section id="payroll-summary-content" class="content-section">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Base Salary</th>
+                                <th>Present Days</th>
+                                <th>Advances</th>
+                                <th>Net Payable Salary</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payroll-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <section id="salary-advances-content" class="content-section">
+                <p>Select an employee from the list below to view their details and manage salary advances.</p>
+                <div class="card">
+                    <ul class="employee-list" id="employee-advance-list"></ul>
+                </div>
+            </section>
+            
+            <section id="reports-analytics-content" class="content-section">
+                <div class="report-controls card">
+                    <div class="control-group">
+                        <label for="report-year-selector">Select Year</label>
+                        <select id="report-year-selector" class="form-control"></select>
+                    </div>
+                    <div class="control-group">
+                        <label for="report-month-selector">Select Month</label>
+                        <select id="report-month-selector" class="form-control">
+                            <option value="0">January</option>
+                            <option value="1">February</option>
+                            <option value="2">March</option>
+                            <option value="3">April</option>
+                            <option value="4">May</option>
+                            <option value="5">June</option>
+                            <option value="6">July</option>
+                            <option value="7">August</option>
+                            <option value="8">September</option>
+                            <option value="9">October</option>
+                            <option value="10">November</option>
+                            <option value="11">December</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="report-list-container"></div>
+            </section>
+
+            <section id="settings-content" class="content-section">
+                <div class="settings-card card">
+                    <h3>Change Admin Password</h3>
+                    <form id="change-admin-password-form">
+                        <div class="input-group">
+                            <input type="password" id="current-admin-password" required>
+                            <label for="current-admin-password">Current Password</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="new-admin-password" required>
+                            <label for="new-admin-password">New Password</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="confirm-new-admin-password" required>
+                            <label for="confirm-new-admin-password">Confirm New Password</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Change Password</button>
+                    </form>
+                </div>
+                <div class="settings-card card">
+                    <h3>System Configuration</h3>
+                    <form id="update-system-config-form">
+                        <div class="input-group">
+                            <input type="number" id="total-working-days-config" min="1" value="30" required>
+                            <label for="total-working-days-config">Total Working Days per Month</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Configuration</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="modal-container">
+        <div class="modal" id="enroll-modal">
+             <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Enroll New Employee</h2>
+            </div>
+            <div class="modal-body">
+                <form id="enroll-form">
+                    <div class="input-group">
+                        <input type="text" id="name" required>
+                        <label for="name">Employee Name</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" id="phone" required pattern="[0-9]{10}" title="Phone number must be 10 digits">
+                        <label for="phone">Phone Number</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="aadhar" required pattern="[0-9]{12}" title="Aadhar number must be 12 digits">
+                        <label for="aadhar">Aadhar Number</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="salary" required min="0">
+                        <label for="salary">Base Salary per Month</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="date" id="joining-date" required>
+                        <label for="joining-date">Joining Date</label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="close-enroll-modal">Cancel</button>
+                <button type="submit" form="enroll-form" class="btn btn-primary">Enroll Employee</button>
+            </div>
+        </div>
+        
+        <div class="modal" id="employee-details-modal">
+             <div class="modal-header">
+                <h2><i class="fas fa-info-circle"></i> Employee Details</h2>
+            </div>
+            <div class="modal-body">
+                <div class="detail-section">
+                    <h3><i class="fas fa-user-circle"></i> Personal & Payroll Details</h3>
+                    <div class="detail-section-grid">
+                        <div><strong>ID:</strong> <span id="detail-id"></span></div>
+                        <div><strong>Name:</strong> <span id="detail-name"></span></div>
+                        <div><strong>Phone:</strong> <span id="detail-phone"></span></div>
+                        <div><strong>Base Salary:</strong> <span id="detail-base-salary"></span></div>
+                        <div><strong>Present (Month):</strong> <span id="detail-present-days"></span></div>
+                        <div><strong>Absent (Month):</strong> <span id="detail-absent-days"></span></div>
+                        <div><strong>Advances (Month):</strong> <span id="detail-advances" class="danger-text"></span></div>
+                        <div><strong>Net Salary (Month):</strong> <span id="detail-calculated-salary" class="success-text"></span></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Attendance Calendar</h3>
+                    <div class="calendar-widget">
+                        <div class="calendar-header">
+                            <button id="admin-cal-prev-month-btn">&lt;</button>
+                            <h4 id="admin-cal-month-year-display"></h4>
+                            <button id="admin-cal-next-month-btn">&gt;</button>
+                        </div>
+                        <div class="calendar-grid" id="admin-cal-days-grid"></div>
+                        <div class="calendar-summary" id="admin-cal-summary"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" id="close-employee-details-modal">Close</button>
+            </div>
+        </div>
+
+        <div class="modal" id="advance-details-modal">
+             <div class="modal-header">
+                <h2><i class="fas fa-hand-holding-usd"></i> Manage Advance for <span id="adv-modal-name"></span></h2>
+            </div>
+            <div class="modal-body">
+                <div class="advance-modal-layout">
+                    <div class="advance-modal-column">
+                        <div class="advance-form-section">
+                            <h3><i class="fas fa-plus-circle"></i> Record New Advance</h3>
+                            <form id="record-advance-form">
+                                <div class="input-group">
+                                    <input type="number" id="advance-amount" required min="1">
+                                    <label for="advance-amount">Amount (₹)</label>
+                                </div>
+                                <div class="input-group">
+                                    <input type="date" id="advance-date" required>
+                                    <label for="advance-date">Date</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full-width">Record Advance</button>
+                            </form>
+                        </div>
+                        <div class="advance-history-section">
+                            <h3><i class="fas fa-history"></i> Advance History</h3>
+                            <div class="table-responsive">
+                                <table class="simple-table">
+                                    <thead><tr><th>Date</th><th>Amount (₹)</th></tr></thead>
+                                    <tbody id="adv-history-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="advance-modal-column">
+                        <div class="salary-summary-card">
+                            <h3><i class="fas fa-file-invoice-dollar"></i> Salary Summary</h3>
+                            <div class="summary-item"><span>Base Salary:</span><strong id="adv-base-salary">₹0</strong></div>
+                            <div class="summary-item"><span>Earned Salary (Before Advance):</span><strong id="adv-calculated-salary">₹0</strong></div>
+                            <div class="summary-item"><span>Total Advances Given:</span><strong id="adv-total-advances" class="danger-text">- ₹0</strong></div>
+                            <hr>
+                            <div class="summary-item payable"><span>Net Payable Salary:</span><strong id="adv-payable-salary">₹0</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="close-advance-details-modal">Close</button>
+            </div>
+        </div>
+
+        <div class="modal" id="personal-report-modal">
+             <div class="modal-header">
+                <h2><i class="fas fa-user-chart"></i> Yearly Report for <span id="personal-report-name"></span></h2>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="data-table personal-report-table">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Present Days</th>
+                                <th>Salary Earned</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="personal-report-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="close-personal-report-modal">Close</button>
+            </div>
+        </div>
+        
+        <div class="modal" id="salary-status-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-invoice-dollar"></i> Salary Status for <span id="status-modal-emp-name"></span></h2>
+            </div>
+            <div class="modal-body">
+                <div class="status-summary-card">
+                    <div class="summary-item">
+                        <span>Salary Earned (This Month):</span>
+                        <strong id="status-modal-current-salary">₹0.00</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Previous Due Balance:</span>
+                        <strong id="status-modal-prev-balance">₹0.00</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Advances (This Month):</span>
+                        <strong id="status-modal-advances" class="danger-text">- ₹0.00</strong>
+                    </div>
+                     <div class="summary-item">
+                        <span>Already Paid (This Month):</span>
+                        <strong id="status-modal-paid" class="success-text">- ₹0.00</strong>
+                    </div>
+                    <hr>
+                    <div class="summary-item payable">
+                        <span>Net Amount Due:</span>
+                        <strong id="status-modal-total-due">₹0.00</strong>
+                    </div>
+                </div>
+                
+                <div class="payment-section">
+                    <h3>Make a Payment</h3>
+                    <form id="make-payment-form" class="make-payment-form">
+                        <div class="input-group">
+                            <input type="number" id="payment-amount" required min="1">
+                            <label for="payment-amount">Amount to Pay (₹)</label>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-check"></i> Confirm Payment
+                        </button>
+                    </form>
+                </div>
+
+                <div class="payment-section">
+                    <h3>Payment History (This Month)</h3>
+                    <ul id="payment-history-list">
+                        </ul>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="close-status-modal">Close</button>
+            </div>
+        </div>
+
+        <div class="modal" id="message-modal">
+            <div id="message-icon"></div>
+            <h2 id="message-title"></h2>
+            <p id="message-text"></p>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="close-message-modal">OK</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+    <script src="reports.js"></script>
+</body>
+</html>
